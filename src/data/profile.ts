@@ -1,0 +1,17 @@
+export const profile = {
+  name: "Yuvan Jain",
+  role: "Full Stack Developer | Aspiring Software Engineer",
+  college: "Poornima College of Engineering",
+  degree: "B.Tech – Computer Science and Engineering",
+  gradYear: "2028",
+  cgpa: "8.54",
+  location: "Jaipur, Rajasthan, India",
+  email: "yuvanjain1206@gmail.com",
+  phone: "+91 9351699336",
+  photo: "/profile.jpg",
+  githubUser: "yuvanjain1206",
+  github: "https://github.com/yuvanjain1206",
+  linkedin: "https://www.linkedin.com/in/yuvan-jain-33b74235a",
+  leetcodeUser: "Yuvan_jain12",
+  leetcode: "https://leetcode.com/u/Yuvan_jain12/",
+};

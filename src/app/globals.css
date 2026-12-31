@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Deep obsidian dark mode tokens */
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0c;
+  --bg-surface-alt: #0b0c10;
+  --bg-surface-elevated: #121318;
+  --bg-surface-hover: #171820;
+
+  --text-primary: #ffffff;
+  --text-secondary: #c8c5c0;
+  --text-muted: #9a9896;
+
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Signature warm orange -> magenta accent gradient */
+  --accent-start: #ff6a1a;
+  --accent-mid: #ff514d;
+  --accent-end: #ff3d7f;
+  --accent-pink: #ff2a85;
+  --accent-solid: #ff6a1a;
+  --accent-glow: rgba(255, 106, 26, 0.26);
+
+  --pill-bg: #ffffff;
+  --pill-text: #000000;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-border-subtle: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-accent-start: var(--accent-start);
+  --color-accent-end: var(--accent-end);
+  --color-accent-solid: var(--accent-solid);
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-text: var(--pill-text);
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Fluid editorial typography */
+.text-hero {
+  font-size: clamp(2.55rem, 5.8vw, 4.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.text-section-title {
+  font-size: clamp(2rem, 4.2vw, 3.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+.text-footer-cta {
+  font-size: clamp(2.35rem, 5.4vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+/* Warm orange-to-magenta gradient utilities */
+.gradient-accent-text {
+  background-image: linear-gradient(95deg, #ff6a1a 0%, #ff514d 48%, #ff3d7f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-accent-bg {
+  background-image: linear-gradient(95deg, #ff6a1a 0%, #ff514d 48%, #ff3d7f 100%);
+}
+
+.gradient-accent-border {
+  position: relative;
+}
+
+.gradient-accent-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 106, 26, 0.7), rgba(255, 61, 127, 0.7));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 10px x 10px faint hero grid texture */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Subtle dot pattern for cards and previews */
+.bg-editorial-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Shiny rotating orange gradient gleam border (compositor-only GPU transform) */
+@keyframes shiny-rotate {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.shiny-gleam-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0a0c;
+}
+
+.shiny-gleam-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(200%, 260px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.14) 0deg,
+    rgba(255, 255, 255, 0.14) 245deg,
+    #ff6a1a 295deg,
+    #ff3d7f 330deg,
+    rgba(255, 255, 255, 0.14) 360deg
+  );
+  animation: shiny-rotate 4.2s linear infinite;
+  will-change: transform;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.shiny-gleam-btn::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: #0a0a0c;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Continuous right-to-left affiliation marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar utility for horizontal carousels (Tailwind v4) */
+@utility scrollbar-hide {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+  &::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.94;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, var(--hero-y, 16px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-enter-scale {
+  from {
+    opacity: 0.01;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--panel-x, 0), var(--panel-y, 10px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter var(--hero-dur, 0.65s) cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0s) both;
+}
+
+.animate-hero-enter-scale {
+  animation: hero-enter-scale 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-hero-float {
+  animation: hero-float 5.5s ease-in-out infinite;
+}
+
+.animate-panel-enter {
+  animation: panel-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #ff6a1a;
+  outline-offset: 3px;
+}
+
+/* GlowCard spotlight border rules (defined once globally instead of per-card <style> tags) */
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: calc(var(--border-size) * -1);
+  border: var(--border-size) solid transparent;
+  border-radius: calc(var(--radius) * 1px);
+  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(var(--hue, 210) calc(var(--saturation, 100) * 1%) calc(var(--lightness, 50) * 1%) / var(--border-spot-opacity, 1)), transparent 100%
+  );
+  filter: brightness(var(--border-brightness, 2));
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+    calc(var(--x, 0) * 1px)
+    calc(var(--y, 0) * 1px),
+    hsl(0 100% 100% / var(--border-light-opacity, 1)), transparent 100%
+  );
+}
+
+[data-glow] [data-glow] {
+  position: absolute;
+  inset: 0;
+  will-change: filter;
+  opacity: var(--outer, 1);
+  border-radius: calc(var(--radius) * 1px);
+  border-width: calc(var(--border-size) * 20);
+  filter: blur(calc(var(--border-size) * 10));
+  background: none;
+  pointer-events: none;
+  border: none;
+}
+
+[data-glow] > [data-glow]::before {
+  inset: -10px;
+  border-width: 10px;
+}
+
+/* Heatmap wave cell reveal */
+@keyframes heatmap-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heatmap-cell {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.heatmap-visible .heatmap-cell {
+  animation: heatmap-cell-in 0.24s ease-out both;
+}
+
+@keyframes cc-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--cc-dir, 1) * 64px)) scale(0.97);
+    filter: blur(6px);
+  }
+}
+
+@keyframes cc-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--cc-dir, 1) * -64px)) scale(0.97);
+    filter: blur(6px);
+  }
+}
+
+/* Respect reduced motion across all transitions and CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .shiny-gleam-btn,
+  .shiny-gleam-btn::before {
+    animation: none !important;
+  }
+
+  .marquee-track,
+  .animate-hero-float {
+    animation: none !important;
+  }
+
+  .heatmap-cell {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
